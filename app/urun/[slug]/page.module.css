@@ -51,6 +51,14 @@
   gap: 20px;
 }
 
+.rightColSticky {
+  position: sticky;
+  top: calc(var(--header-height) + 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 /* Badges styling */
 .badgeRow {
   display: flex;
@@ -76,23 +84,23 @@
 }
 
 .cond_nm {
-  background: #1a3a1a;
-  color: var(--accent-green);
+  background: rgba(46, 204, 113, 0.15);
+  color: #2ecc71;
 }
 
 .cond_lp {
-  background: #3a3a00;
-  color: #ffd000;
+  background: rgba(241, 196, 15, 0.15);
+  color: #f1c40f;
 }
 
 .cond_mp {
-  background: #3a2000;
-  color: #ff9500;
+  background: rgba(230, 126, 34, 0.15);
+  color: #e67e22;
 }
 
 .cond_hp {
-  background: #3a0000;
-  color: var(--accent-red);
+  background: rgba(231, 76, 60, 0.15);
+  color: #e74c3c;
 }
 
 .cond_new {
@@ -101,8 +109,9 @@
 }
 
 .badgeGrade {
-  background: #1a1a3a;
-  color: var(--accent-blue);
+  background: #000000;
+  color: var(--accent-gold);
+  border: 1px solid var(--accent-gold);
 }
 
 .name {
@@ -173,6 +182,98 @@
   color: var(--text-muted);
 }
 
+/* Interactive Actions */
+.actionRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+
+.qtySelector {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-btn);
+  overflow: hidden;
+  width: fit-content;
+  align-items: center;
+}
+
+.qtyBtn {
+  padding: 10px 14px;
+  background: var(--bg-tertiary);
+  border: none;
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.qtyBtn:hover {
+  background-color: var(--bg-card-hover);
+}
+
+.qtyVal {
+  padding: 10px 20px;
+  background: var(--bg-card);
+  font-weight: 600;
+  min-width: 50px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.buyBtn {
+  flex-grow: 1;
+  padding: 14px;
+  border-radius: var(--radius-btn);
+  border: none;
+  font-size: 15px;
+  font-weight: 700;
+  background: var(--accent-green);
+  color: #000000;
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.buyBtn:hover {
+  opacity: 0.9;
+}
+
+.buyBtnAdded {
+  background: #1a8a4a !important;
+  color: #ffffff !important;
+  cursor: default;
+}
+
+.buyBtnDisabled {
+  background: var(--bg-tertiary) !important;
+  color: var(--text-muted) !important;
+  cursor: not-allowed;
+}
+
+.favBtn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--radius-btn);
+  padding: 12px 16px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.favBtn:hover {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
 /* Info Box */
 .infoBox {
   background: var(--bg-secondary);
@@ -196,25 +297,79 @@
   font-size: 18px;
 }
 
-/* Tabs Description */
-.tabsContainer {
+/* Tabs system */
+.tabBar {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
   margin-top: 12px;
+  margin-bottom: 20px;
 }
 
-.tabTitle {
-  font-size: 16px;
-  font-weight: 700;
-  color: #ffffff;
+.tabButton {
+  padding: 10px 20px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+
+.tabButton:hover {
+  color: var(--text-primary);
+}
+
+.tabButtonActive {
+  color: var(--text-primary);
+  font-weight: 600;
   border-bottom: 2px solid var(--accent-gold);
-  display: inline-block;
-  padding-bottom: 8px;
-  margin-bottom: 16px;
 }
 
 .tabContent {
   font-size: 14px;
   color: var(--text-secondary);
   line-height: 1.6;
+}
+
+.detailsTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.detailsTable tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.detailsTable tr:last-child {
+  border-bottom: none;
+}
+
+.detailsTable td {
+  padding: 10px 12px;
+  font-size: 13px;
+}
+
+.detailsLabel {
+  font-weight: 600;
+  color: var(--text-secondary);
+  width: 120px;
+}
+
+.detailsValue {
+  color: var(--text-primary);
+}
+
+.shippingInfoRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 8px 0;
 }
 
 /* Related section */

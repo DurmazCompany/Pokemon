@@ -3,11 +3,13 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useCart } from "@/context/CartContext";
 import styles from "./Header.module.css";
 
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
+  const { totalItems } = useCart();
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -73,7 +75,9 @@ export default function Header() {
           {/* Cart Icon */}
           <Link href="/sepet" className={styles.cartWrapper}>
             <span className={styles.actionIcon}>🛒</span>
-            <span className={styles.cartBadge}>3</span>
+            {totalItems > 0 && (
+              <span className={styles.cartBadge}>{totalItems}</span>
+            )}
           </Link>
 
           {/* Login Link */}

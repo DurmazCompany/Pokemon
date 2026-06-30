@@ -2,14 +2,15 @@
 
 import { useState, useMemo } from "react";
 import Image from "next/image";
-import { mockOrders as initialOrders, mockProducts as initialProducts } from "@/data/mock";
-import { Order, Product } from "@/types";
+import Link from "next/link";
+import { useAdmin } from "@/context/AdminContext";
+import { Order } from "@/types";
 import styles from "./page.module.css";
 
 export default function AdminPage() {
+  const { products, orders, updateProduct, updateOrderStatus, toggleProductActive } = useAdmin();
+
   const [activeTab, setActiveTab] = useState<"overview" | "orders" | "products">("overview");
-  const [orders, setOrders] = useState<Order[]>(initialOrders);
-  const [products, setProducts] = useState<Product[]>(initialProducts);
 
   // Search & Filter state
   const [orderSearch, setOrderSearch] = useState("");
@@ -22,30 +23,27 @@ export default function AdminPage() {
     const totalRevenue = orders
       .filter((o) => o.status !== "cancelled")
       .reduce((sum, o) => sum + o.total, 0);
-    const completedOrdersCount = orders.length;
-    const avgOrderValue = completedOrdersCount > 0 ? totalRevenue / completedOrdersCount : 0;
+
+    const pendingCount = orders.filter((o) => o.status === "pending").length;
     const lowStockCount = products.filter((p) => p.stock <= p.lowStockThreshold && p.stock > 0).length;
+    const outOfStockCount = products.filter((p) => p.stock === 0).length;
 
     return {
       totalRevenue,
-      completedOrdersCount,
-      avgOrderValue,
+      pendingCount,
       lowStockCount,
+      outOfStockCount,
     };
   }, [orders, products]);
 
   // HANDLE ORDER STATUS CHANGE
   const handleStatusChange = (orderId: string, newStatus: Order["status"]) => {
-    setOrders((prevOrders) =>
-      prevOrders.map((o) => (o.id === orderId ? { ...o, status: newStatus } : o))
-    );
+    updateOrderStatus(orderId, newStatus);
   };
 
   // HANDLE PRODUCT ACTIVE TOGGLE
   const handleProductActiveToggle = (productId: string) => {
-    setProducts((prevProducts) =>
-      prevProducts.map((p) => (p.id === productId ? { ...p, isActive: !p.isActive } : p))
-    );
+    toggleProductActive(productId);
   };
 
   // FILTERED ORDERS
@@ -70,6 +68,11 @@ export default function AdminPage() {
       return matchesSearch && matchesBrand;
     });
   }, [products, productSearch, productBrandFilter]);
+
+  // LOW STOCK PRODUCTS LIST
+  const lowStockProductsList = useMemo(() => {
+    return products.filter((p) => p.stock <= p.lowStockThreshold && p.stock > 0);
+  }, [products]);
 
   const getStatusClass = (status: Order["status"]) => {
     switch (status) {
@@ -103,7 +106,7 @@ export default function AdminPage() {
       case "delivered":
         return "Teslim Edildi";
       case "cancelled":
-        return "İptal Edildi";
+        return "İptal";
       default:
         return status;
     }
@@ -126,10 +129,24 @@ export default function AdminPage() {
     }
   };
 
+  // Stok Güncelle trigger prompt
+  const handleUpdateStockPrompt = (id: string, name: string) => {
+    const currentStock = products.find((p) => p.id === id)?.stock ?? 0;
+    const res = prompt(`${name} için yeni stok adedini girin:`, currentStock.toString());
+    if (res !== null) {
+      const num = parseInt(res, 10);
+      if (!isNaN(num) && num >= 0) {
+        updateProduct(id, { stock: num });
+      } else {
+        alert("Geçersiz stok sayısı.");
+      }
+    }
+  };
+
   return (
     <div className={styles.adminPage}>
       <div className="container">
-        {/* Header Block */}
+        {/* Header */}
         <div className={styles.header}>
           <div>
             <h1 className={styles.title}>
@@ -172,40 +189,144 @@ export default function AdminPage() {
             {/* KPI Cards Grid */}
             <div className={styles.statsGrid}>
               <div className={styles.statCard}>
-                <div className={styles.statIcon} style={{ color: "var(--accent-green)" }}>💰</div>
+                <div className={styles.statIcon} style={{ color: "var(--accent-gold)" }}>📊</div>
                 <div className={styles.statInfo}>
-                  <span className={styles.statLabel}>Toplam Ciro (Aktif)</span>
-                  <span className={styles.statValue}>₺{stats.totalRevenue.toLocaleString("tr-TR")}</span>
+                  <span className={styles.statLabel}>Toplam Ürün</span>
+                  <span className={styles.statValue}>{products.length} adet</span>
+                  <span style={{ fontSize: "11px", color: "var(--accent-green)", marginTop: "4px", fontWeight: "600" }}>
+                    ▲ {products.filter((p) => p.isActive).length} aktif ürün
+                  </span>
                 </div>
               </div>
-              <div className={styles.statCard}>
-                <div className={styles.statIcon} style={{ color: "var(--accent-blue)" }}>📦</div>
+              <div
+                className={styles.statCard}
+                style={{
+                  borderColor: stats.pendingCount > 0 ? "var(--accent-red)" : "var(--border)",
+                }}
+              >
+                <div className={styles.statIcon} style={{ color: "var(--accent-blue)" }}>🛍️</div>
                 <div className={styles.statInfo}>
-                  <span className={styles.statLabel}>Sipariş Sayısı</span>
-                  <span className={styles.statValue}>{stats.completedOrdersCount} adet</span>
+                  <span className={styles.statLabel}>Toplam Sipariş</span>
+                  <span className={styles.statValue}>{orders.length} adet</span>
+                  <span
+                    style={{
+                      fontSize: "11px",
+                      color: stats.pendingCount > 0 ? "var(--accent-red)" : "var(--text-muted)",
+                      marginTop: "4px",
+                      fontWeight: "600",
+                    }}
+                  >
+                    {stats.pendingCount > 0 ? `⚠️ ${stats.pendingCount} bekleyen sipariş` : "Bekleyen yok"}
+                  </span>
                 </div>
               </div>
-              <div className={styles.statCard}>
-                <div className={styles.statIcon} style={{ color: "var(--accent-gold)" }}>📈</div>
-                <div className={styles.statInfo}>
-                  <span className={styles.statLabel}>Ort. Sipariş Tutarı</span>
-                  <span className={styles.statValue}>₺{Math.round(stats.avgOrderValue).toLocaleString("tr-TR")}</span>
-                </div>
-              </div>
-              <div className={styles.statCard}>
+              <div className={styles.statCard} style={{ borderColor: "var(--accent-red)" }}>
                 <div className={styles.statIcon} style={{ color: "var(--accent-red)" }}>⚠️</div>
                 <div className={styles.statInfo}>
-                  <span className={styles.statLabel}>Kritik Stok Uyarısı</span>
-                  <span className={styles.statValue} style={{ color: stats.lowStockCount > 0 ? "var(--accent-red)" : "inherit" }}>
-                    {stats.lowStockCount} ürün
+                  <span className={styles.statLabel}>Düşük Stok</span>
+                  <span className={styles.statValue}>{stats.lowStockCount} ürün</span>
+                  <span style={{ fontSize: "11px", color: "var(--text-secondary)", marginTop: "4px" }}>
+                    Stok seviyesi kritik limitlerin altında
+                  </span>
+                </div>
+              </div>
+              <div className={styles.statCard}>
+                <div className={styles.statIcon} style={{ color: "var(--text-muted)" }}>❌</div>
+                <div className={styles.statInfo}>
+                  <span className={styles.statLabel}>Tükenen Ürün</span>
+                  <span className={styles.statValue}>{stats.outOfStockCount} ürün</span>
+                  <span style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "4px" }}>
+                    Stok adedi sıfır olanlar
                   </span>
                 </div>
               </div>
             </div>
 
+            {/* Low stock warning panel */}
+            {lowStockProductsList.length > 0 && (
+              <div
+                style={{
+                  background: "rgba(231,76,60,0.06)",
+                  border: "1px solid rgba(231,76,60,0.25)",
+                  borderRadius: "var(--radius-md)",
+                  padding: "20px",
+                  marginBottom: "24px",
+                }}
+              >
+                <h3 style={{ fontSize: "15px", fontWeight: "700", color: "var(--accent-red)", marginBottom: "12px", display: "flex", alignItems: "center", gap: "8px" }}>
+                  <span>⚠️</span> Stok Uyarısı ({lowStockProductsList.length} ürün)
+                </h3>
+                <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                  {lowStockProductsList.map((p) => (
+                    <div
+                      key={p.id}
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        padding: "8px 0",
+                        borderBottom: "1px solid var(--border)",
+                      }}
+                    >
+                      <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                        <span style={{ fontSize: "13px", fontWeight: "600" }}>{p.name}</span>
+                        <span
+                          style={{
+                            fontSize: "10px",
+                            fontWeight: "700",
+                            background: "var(--bg-tertiary)",
+                            color: getBrandColor(p.brand),
+                            padding: "2px 6px",
+                            borderRadius: "3px",
+                            textTransform: "uppercase",
+                          }}
+                        >
+                          {p.brand}
+                        </span>
+                      </div>
+                      <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+                        <span style={{ color: "var(--accent-red)", fontWeight: "700", fontSize: "13px" }}>
+                          Stok: {p.stock}
+                        </span>
+                        <button
+                          type="button"
+                          className={styles.statusSelect}
+                          onClick={() => handleUpdateStockPrompt(p.id, p.name)}
+                        >
+                          Stok Güncelle
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Quick Actions */}
+            <div style={{ display: "flex", gap: "12px", marginBottom: "32px" }}>
+              <Link href="/admin/urunler/ekle" className={styles.btnPrimary} style={{ padding: "10px 18px", fontSize: "13px" }}>
+                ➕ Yeni Ürün Ekle
+              </Link>
+              <button
+                type="button"
+                className={styles.btnSecondary}
+                style={{ padding: "10px 18px", fontSize: "13px" }}
+                onClick={() => setActiveTab("orders")}
+              >
+                📦 Siparişleri Gör
+              </button>
+            </div>
+
             {/* Quick Summary Tables */}
             <div className={styles.header}>
               <h2 className={styles.title} style={{ fontSize: "20px" }}>Son Siparişler</h2>
+              <button
+                type="button"
+                style={{ background: "none", border: "none", color: "var(--accent-gold)", fontWeight: "600", cursor: "pointer" }}
+                onClick={() => setActiveTab("orders")}
+              >
+                Tümünü Gör &rarr;
+              </button>
             </div>
             <div className={styles.tableCard}>
               <div className={styles.tableWrapper}>
@@ -215,12 +336,14 @@ export default function AdminPage() {
                       <th>Sipariş No</th>
                       <th>Müşteri</th>
                       <th>Şehir</th>
+                      <th>Ürünler</th>
                       <th>Tutar</th>
                       <th>Durum</th>
+                      <th>Tarih</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {orders.slice(0, 4).map((o) => (
+                    {orders.slice(0, 5).map((o) => (
                       <tr key={o.id}>
                         <td className={styles.orderNo}>{o.orderNumber}</td>
                         <td>
@@ -230,12 +353,20 @@ export default function AdminPage() {
                         <td>
                           <span className={styles.cityTag}>{o.city}</span>
                         </td>
+                        <td className={styles.itemList}>
+                          {o.items.map((item, idx) => (
+                            <div key={idx}>
+                              • {item.name} <span style={{ color: "var(--text-muted)" }}>({item.qty}x)</span>
+                            </div>
+                          ))}
+                        </td>
                         <td style={{ fontWeight: 700 }}>₺{o.total.toLocaleString("tr-TR")}</td>
                         <td>
                           <span className={`${styles.badge} ${getStatusClass(o.status)}`}>
                             {getStatusLabel(o.status)}
                           </span>
                         </td>
+                        <td style={{ fontSize: "12px", color: "var(--text-secondary)" }}>{o.createdAt}</td>
                       </tr>
                     ))}
                   </tbody>

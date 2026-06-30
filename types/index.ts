@@ -49,5 +49,6 @@ export interface Order {
   itemCount: number
   items: { name: string; qty: number; price: number }[]
   city: string
+  shippingAddress?: string
   createdAt: string
 }

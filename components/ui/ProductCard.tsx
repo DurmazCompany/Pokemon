@@ -1,7 +1,11 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Product } from "@/types";
+import { useCart } from "@/context/CartContext";
+import { useToast } from "@/components/ui/Toast";
 import styles from "./ProductCard.module.css";
 
 interface ProductCardProps {
@@ -29,6 +33,9 @@ export default function ProductCard({ product, size = "normal" }: ProductCardPro
   } = product;
 
   const isSmall = size === "small";
+  const { addItem, isInCart } = useCart();
+  const { addToast } = useToast();
+  const [isAdded, setIsAdded] = useState(false);
 
   // Brand specific style mapper
   const getBrandClass = (b: typeof brand) => {
@@ -93,8 +100,11 @@ export default function ProductCard({ product, size = "normal" }: ProductCardPro
   // Add to cart click handler
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation(); // Stop click from bubbling to the <article> level
-    console.log("Sepete eklendi:", id);
-    alert(`DEMO: ${name} sepete eklendi!`);
+    if (stock > 0) {
+      addItem(product, 1);
+      setIsAdded(true);
+      setTimeout(() => setIsAdded(false), 1500);
+    }
   };
 
   const isLowStock = stock <= lowStockThreshold && stock > 0;
@@ -177,13 +187,28 @@ export default function ProductCard({ product, size = "normal" }: ProductCardPro
             </span>
           </div>
 
-          <button
-            className={styles.addButton}
-            onClick={handleAddToCart}
-            aria-label="Sepete ekle"
-          >
-            +
-          </button>
+          {/* Conditional Action Buttons */}
+          {isInCart(id) ? (
+            <Link
+              href="/sepet"
+              className={styles.inCartLink}
+              onClick={(e) => e.stopPropagation()}
+            >
+              ✓ Sepette
+            </Link>
+          ) : stock === 0 ? (
+            <button className={styles.outOfStockBtn} disabled>
+              Tükendi
+            </button>
+          ) : (
+            <button
+              className={styles.addButton}
+              onClick={handleAddToCart}
+              aria-label="Sepete ekle"
+            >
+              {isAdded ? "✓" : "+"}
+            </button>
+          )}
         </div>
       </div>
     </article>
