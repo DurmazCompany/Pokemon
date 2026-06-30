@@ -1,0 +1,254 @@
+.page {
+  padding: 40px 0 64px 0;
+  width: 100%;
+}
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+.breadcrumb {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.breadcrumbLink {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+  text-transform: capitalize;
+}
+
+.breadcrumbLink:hover {
+  color: var(--text-primary);
+}
+
+.breadcrumbSeparator {
+  margin: 0 8px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 48px;
+  margin-bottom: 64px;
+}
+
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+}
+
+.rightCol {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Badges styling */
+.badgeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+}
+
+.badgeLang {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.badgeCond {
+  font-weight: 700;
+}
+
+.cond_nm {
+  background: #1a3a1a;
+  color: var(--accent-green);
+}
+
+.cond_lp {
+  background: #3a3a00;
+  color: #ffd000;
+}
+
+.cond_mp {
+  background: #3a2000;
+  color: #ff9500;
+}
+
+.cond_hp {
+  background: #3a0000;
+  color: var(--accent-red);
+}
+
+.cond_new {
+  background: var(--bg-tertiary);
+  color: var(--text-secondary);
+}
+
+.badgeGrade {
+  background: #1a1a3a;
+  color: var(--accent-blue);
+}
+
+.name {
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.metaText {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Price Block */
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.priceRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.comparePrice {
+  font-size: 16px;
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.price {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--accent-gold);
+}
+
+.discountBadge {
+  background: var(--accent-red);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+/* Stock status style */
+.stockStatus {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.stockIn {
+  color: var(--accent-green);
+}
+
+.stockLow {
+  color: var(--accent-red);
+}
+
+.stockOut {
+  color: var(--text-muted);
+}
+
+/* Info Box */
+.infoBox {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.infoItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.infoEmoji {
+  font-size: 18px;
+}
+
+/* Tabs Description */
+.tabsContainer {
+  margin-top: 12px;
+}
+
+.tabTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  border-bottom: 2px solid var(--accent-gold);
+  display: inline-block;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.tabContent {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Related section */
+.relatedSection {
+  border-top: 1px solid var(--border);
+  padding-top: 48px;
+  width: 100%;
+}
+
+.relatedTitle {
+  font-size: 24px;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+.relatedScroll {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding-bottom: 16px;
+  width: 100%;
+}
+
+.relatedScroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.relatedScroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+
+.relatedCardWrapper {
+  flex: 0 0 240px;
+  width: 240px;
+}

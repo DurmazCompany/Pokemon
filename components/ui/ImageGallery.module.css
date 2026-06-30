@@ -1,0 +1,51 @@
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.mainImageWrapper {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background-color: #111;
+}
+
+.mainImage {
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.thumbnails {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.thumbnailBtn {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  width: 72px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  cursor: pointer;
+  background-color: #111;
+  padding: 0;
+  transition: border-color 0.15s ease, opacity 0.15s ease;
+  flex-shrink: 0;
+}
+
+.thumbnailBtn:hover {
+  opacity: 0.9;
+}
+
+.activeThumbnail {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 8px rgba(229, 184, 0, 0.3);
+}
