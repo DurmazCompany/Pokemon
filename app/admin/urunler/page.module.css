@@ -259,8 +259,8 @@
 .switch {
   position: relative;
   display: inline-block;
-  width: 36px;
-  height: 20px;
+  width: 40px;
+  height: 22px;
 }
 
 .switch input {
@@ -276,32 +276,30 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: var(--bg-tertiary);
+  background-color: #555555;
   transition: .2s;
-  border-radius: 20px;
-  border: 1px solid var(--border);
+  border-radius: 11px;
 }
 
 .slider:before {
   position: absolute;
   content: "";
-  height: 12px;
-  width: 12px;
-  left: 3px;
-  bottom: 3px;
-  background-color: var(--text-secondary);
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  bottom: 2px;
+  background-color: #ffffff;
   transition: .2s;
   border-radius: 50%;
 }
 
 .switch input:checked + .slider {
-  background-color: var(--accent-green-dim);
-  border-color: var(--accent-green);
+  background-color: #2ECC71;
 }
 
 .switch input:checked + .slider:before {
-  transform: translateX(16px);
-  background-color: var(--accent-green);
+  transform: translateX(18px);
+  background-color: #ffffff;
 }
 
 /* Action button icons */

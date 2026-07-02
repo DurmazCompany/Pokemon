@@ -36,12 +36,12 @@ export default function ProductPage({ params }: PageProps) {
   const [selectedImageIndex, setSelectedImageIndex] = useState<number>(0);
 
   // Gallery array
-  const displayImages = [product.image, product.image, product.image];
+  const displayImages = [product.image, product.image, product.image, product.image];
 
-  // Related products from the same brand
-  const relatedProducts = mockProducts.filter(
-    (p) => p.brand === product.brand && p.id !== product.id
-  );
+  // Related products from the same brand (limit to 4)
+  const relatedProducts = mockProducts
+    .filter((p) => p.brand === product.brand && p.id !== product.id)
+    .slice(0, 4);
 
   // Language flag mapping helper
   const getLanguageLabel = (lang: typeof product.language) => {
@@ -89,7 +89,7 @@ export default function ProductPage({ params }: PageProps) {
     ? Math.round(((product.comparePrice - product.price) / product.comparePrice) * 100)
     : null;
 
-  // Placeholder description text based on parameters
+  // Placeholder description text
   const descriptionText = product.tags.includes("sealed")
     ? `Bu premium sealed ${product.brand.toUpperCase()} ürünü, orijinal kapalı kutusundadır. Jelatini ve güvenlik şeritleri hasarsız bir şekilde, kargoda zarar görmeyecek koruyucu paketleme ile tarafınıza sevk edilir. Koleksiyonluk değerini kaybetmemesi adına özel koruma altında tutulmaktadır.`
     : `Bu premium ${product.brand.toUpperCase()} (${product.categoryType}) kartı, kondisyon standartlarına göre korunmaktadır. Kart sleeve ve toploader korumasıyla birlikte paketlenerek gönderilir. Orijinal lisanslı ve hologramlı üründür.`;
@@ -125,70 +125,72 @@ export default function ProductPage({ params }: PageProps) {
 
   return (
     <div className={styles.page}>
-      <div className={styles.container}>
-        {/* Breadcrumb */}
-        <div className={styles.breadcrumb}>
+      {/* BREADCRUMB */}
+      <div className={styles.breadcrumbBlock}>
+        <div className={styles.breadcrumbContainer}>
           <Link href="/" className={styles.breadcrumbLink}>
             Anasayfa
           </Link>
-          <span className={styles.breadcrumbSeparator}>&gt;</span>
+          <span className={styles.breadcrumbSeparator}>›</span>
           <Link href={`/kategori/${product.brand}`} className={styles.breadcrumbLink}>
-            {product.brand === "one-piece" ? "One Piece" : product.brand === "sports" ? "Spor Kartlar" : product.brand}
+            {product.brand === "pokemon"
+              ? "Pokémon"
+              : product.brand === "one-piece"
+              ? "One Piece"
+              : product.brand === "sports"
+              ? "Spor Kartları"
+              : product.brand.toUpperCase()}
           </Link>
-          <span className={styles.breadcrumbSeparator}>&gt;</span>
-          <span>{product.name}</span>
+          <span className={styles.breadcrumbSeparator}>›</span>
+          {product.setName && (
+            <>
+              <span className={styles.breadcrumbLink}>{product.setName}</span>
+              <span className={styles.breadcrumbSeparator}>›</span>
+            </>
+          )}
+          <span className={styles.breadcrumbActive}>{product.name}</span>
         </div>
+      </div>
 
-        {/* 2-Column Grid */}
+      {/* ANA İÇERİK */}
+      <section className={styles.mainSection}>
         <div className={styles.grid}>
           {/* Left Column - Image Gallery */}
           <div>
-            <div
-              style={{
-                position: "relative",
-                aspectRatio: "3/4",
-                width: "100%",
-                background: "var(--bg-primary)",
-                border: "1px solid var(--border)",
-                borderRadius: "var(--radius-lg)",
-                overflow: "hidden",
-                padding: "16px",
-              }}
-            >
-              <Image
-                src={displayImages[selectedImageIndex]}
-                alt={product.name}
-                fill
-                sizes="(max-width: 768px) 100vw, 60vw"
-                priority
-                style={{ objectFit: "contain", padding: "16px" }}
-              />
+            <div className={styles.imageArea}>
+              {product.image && (
+                <Image
+                  src={displayImages[selectedImageIndex]}
+                  alt={product.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 60vw"
+                  priority
+                  className={styles.mainImage}
+                  style={{ objectFit: "contain", padding: "24px" }}
+                />
+              )}
+              {/* Grade Badge */}
+              {product.isGraded && product.gradeCompany && product.gradeScore && (
+                <span className={styles.badgeGrade}>
+                  {product.gradeCompany} {product.gradeScore}
+                </span>
+              )}
             </div>
 
             {/* Thumbnail Row */}
-            <div style={{ display: "flex", gap: "8px", marginTop: "12px" }}>
+            <div className={styles.thumbnailRow}>
               {displayImages.map((img, idx) => (
                 <button
                   key={idx}
                   type="button"
                   onClick={() => setSelectedImageIndex(idx)}
-                  style={{
-                    position: "relative",
-                    width: "72px",
-                    height: "96px",
-                    background: "var(--bg-primary)",
-                    borderRadius: "var(--radius-sm)",
-                    overflow: "hidden",
-                    cursor: "pointer",
-                    border: selectedImageIndex === idx ? "2px solid var(--accent-gold)" : "1px solid var(--border)",
-                    padding: "4px",
-                  }}
+                  className={`${styles.thumbnailBtn} ${selectedImageIndex === idx ? styles.thumbnailBtnActive : ""}`}
                 >
                   <Image
                     src={img}
                     alt={`Thumbnail ${idx + 1}`}
                     fill
-                    sizes="72px"
+                    sizes="64px"
                     style={{ objectFit: "contain", padding: "2px" }}
                   />
                 </button>
@@ -196,267 +198,279 @@ export default function ProductPage({ params }: PageProps) {
             </div>
           </div>
 
-          {/* Right Column - Sticky Content */}
-          <div>
-            <div className={styles.rightColSticky}>
-              {/* Badges Row */}
-              <div className={styles.badgeRow}>
+          {/* Right Column - Product details */}
+          <div className={styles.rightCol}>
+            {/* Marka name */}
+            <span className={styles.brand}>
+              {product.brand === "pokemon"
+                ? "Pokémon"
+                : product.brand === "one-piece"
+                ? "One Piece"
+                : product.brand === "sports"
+                ? "Spor Kart"
+                : product.brand.toUpperCase()}
+            </span>
+
+            {/* H1 Title */}
+            <h1 className={styles.title}>{product.name}</h1>
+
+            {/* Set details */}
+            {product.setName && (
+              <p className={styles.setDetails}>
+                {product.setName} {product.cardNumber ? `— #${product.cardNumber}` : ""}
+              </p>
+            )}
+
+            {/* Badges row */}
+            <div className={styles.badgeRow}>
+              <span className={`${styles.badge} ${styles.badgeLang}`}>
+                {getLanguageLabel(product.language)}
+              </span>
+              <span className={`${styles.badge} ${styles.badgeCond} ${getConditionClass(product.condition)}`}>
+                {getConditionLabel(product.condition)}
+              </span>
+              {product.rarity && (
                 <span className={`${styles.badge} ${styles.badgeLang}`}>
-                  {getLanguageLabel(product.language)}
+                  {product.rarity.toUpperCase()}
                 </span>
-                <span className={`${styles.badge} ${styles.badgeCond} ${getConditionClass(product.condition)}`}>
-                  {getConditionLabel(product.condition)}
+              )}
+            </div>
+
+            {/* Price Box */}
+            <div className={styles.priceBlock}>
+              <div className={styles.priceRow}>
+                {product.comparePrice && (
+                  <span className={styles.comparePrice}>
+                    Normal Fiyat: ₺{product.comparePrice.toLocaleString("tr-TR")}
+                  </span>
+                )}
+                <span className={styles.price}>
+                  ₺{product.price.toLocaleString("tr-TR")}
                 </span>
-                {product.isGraded && product.gradeCompany && product.gradeScore && (
-                  <span className={`${styles.badge} ${styles.badgeGrade}`}>
-                    {product.gradeCompany} {product.gradeScore}
+                {product.comparePrice && discountPercentage && (
+                  <span className={styles.discountBadge}>
+                    %{discountPercentage} İNDİRİM
                   </span>
                 )}
               </div>
 
-              {/* Product Title */}
-              <h1 className={styles.name}>{product.name}</h1>
+              {/* Stock Status info */}
+              <div>
+                {product.stock > product.lowStockThreshold ? (
+                  <span className={`${styles.stockStatus} ${styles.stockIn}`}>
+                    ✓ Stokta ({product.stock} adet)
+                  </span>
+                ) : product.stock <= product.lowStockThreshold && product.stock > 0 ? (
+                  <span className={`${styles.stockStatus} ${styles.stockLow}`}>
+                    ⚠️ Son {product.stock} adet!
+                  </span>
+                ) : (
+                  <span className={`${styles.stockStatus} ${styles.stockOut}`}>
+                    ✕ Tükendi
+                  </span>
+                )}
+              </div>
+            </div>
 
-              {/* Set details */}
-              {product.setName && (
-                <p className={styles.metaText}>
-                  {product.setName} {product.cardNumber ? `— #${product.cardNumber}` : ""}
-                </p>
+            {/* SATIN ALMA ALANI */}
+            <div className={styles.purchaseSection}>
+              <span className={styles.qtyLabel}>Adet</span>
+
+              {/* Quantity increment stepper */}
+              {product.stock > 0 && (
+                <div className={styles.qtySelector}>
+                  <button
+                    type="button"
+                    className={styles.qtyBtn}
+                    onClick={handleDecrement}
+                    disabled={quantity <= 1}
+                  >
+                    -
+                  </button>
+                  <span className={styles.qtyVal}>{quantity}</span>
+                  <button
+                    type="button"
+                    className={styles.qtyBtn}
+                    onClick={handleIncrement}
+                    disabled={quantity >= product.stock}
+                  >
+                    +
+                  </button>
+                </div>
               )}
 
-              {/* Price Row */}
-              <div className={styles.priceBlock}>
-                <div className={styles.priceRow}>
-                  {product.comparePrice && (
-                    <span className={styles.comparePrice}>
-                      ₺{product.comparePrice.toLocaleString("tr-TR")}
-                    </span>
-                  )}
-                  <span className={styles.price}>
-                    ₺{product.price.toLocaleString("tr-TR")}
-                  </span>
-                  {product.comparePrice && (
-                    <span className={styles.discountBadge}>
-                      %{discountPercentage} İNDİRİM
-                    </span>
-                  )}
-                </div>
-
-                {/* Stock Status text */}
-                <div>
-                  {product.stock > product.lowStockThreshold ? (
-                    <span className={`${styles.stockStatus} ${styles.stockIn}`}>
-                      ✅ Stokta var ({product.stock} adet)
-                    </span>
-                  ) : product.stock <= product.lowStockThreshold && product.stock > 0 ? (
-                    <span className={`${styles.stockStatus} ${styles.stockLow}`}>
-                      ⚠️ Son {product.stock} adet!
-                    </span>
-                  ) : (
-                    <span className={`${styles.stockStatus} ${styles.stockOut}`}>
-                      ❌ Tükendi
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              {/* Interactive Purchase Controls */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
-                <div className={styles.actionRow}>
-                  {/* Quantity selector */}
-                  {product.stock > 0 && (
-                    <div className={styles.qtySelector}>
-                      <button
-                        type="button"
-                        className={styles.qtyBtn}
-                        onClick={handleDecrement}
-                        disabled={quantity <= 1}
-                      >
-                        -
-                      </button>
-                      <span className={styles.qtyVal}>{quantity}</span>
-                      <button
-                        type="button"
-                        className={styles.qtyBtn}
-                        onClick={handleIncrement}
-                        disabled={quantity >= product.stock}
-                      >
-                        +
-                      </button>
-                    </div>
-                  )}
-
-                  {/* Add to Cart button */}
-                  <button
-                    type="button"
-                    className={`${styles.buyBtn} ${
-                      product.stock === 0
-                        ? styles.buyBtnDisabled
-                        : isAdded
-                        ? styles.buyBtnAdded
-                        : ""
-                    }`}
-                    onClick={handleAddToCart}
-                    disabled={product.stock === 0 || isAdded}
-                  >
-                    {product.stock === 0
-                      ? "Stokta Yok"
+              {/* CTA buttons */}
+              <div className={styles.buttonRow}>
+                <button
+                  type="button"
+                  className={`${styles.buyBtn} ${
+                    product.stock === 0
+                      ? styles.buyBtnDisabled
                       : isAdded
-                      ? "✓ Sepete Eklendi!"
-                      : "Sepete Ekle"}
-                  </button>
+                      ? styles.buyBtnAdded
+                      : ""
+                  }`}
+                  onClick={handleAddToCart}
+                  disabled={product.stock === 0 || isAdded}
+                >
+                  {product.stock === 0
+                    ? "TÜKENDİ"
+                    : isAdded
+                    ? "✓ SEPETE EKLENDİ"
+                    : "SEPETE EKLE"}
+                </button>
 
-                  {/* Favorite button */}
-                  <button
-                    type="button"
-                    className={styles.favBtn}
-                    onClick={handleAddToFavorites}
-                    aria-label="Favorilere ekle"
-                  >
-                    ❤️
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  className={styles.favBtn}
+                  onClick={handleAddToFavorites}
+                  aria-label="Favorilere ekle"
+                >
+                  ♡
+                </button>
+              </div>
+            </div>
+
+            {/* Bilgi Kutusu (trust box) */}
+            <div className={styles.infoBox}>
+              <div className={styles.infoItem}>
+                <span className={styles.infoEmoji}>🚀</span>
+                <span>Aynı gün kargo &mdash; Saat 14:00&apos;a kadar</span>
+              </div>
+              <div className={styles.infoItem}>
+                <span className={styles.infoEmoji}>✅</span>
+                <span>Orijinal ürün garantisi &mdash; %100 orijinal</span>
+              </div>
+              <div className={styles.infoItem}>
+                <span className={styles.infoEmoji}>🔄</span>
+                <span>Kolay iade &mdash; 14 gün içinde</span>
+              </div>
+              <div className={styles.infoItem}>
+                <span className={styles.infoEmoji}>💬</span>
+                <span>WhatsApp destek &mdash; 0850 XXX XX XX</span>
+              </div>
+            </div>
+
+            {/* TABS */}
+            <div>
+              <div className={styles.tabBar}>
+                <button
+                  type="button"
+                  className={`${styles.tabButton} ${activeTab === "description" ? styles.tabButtonActive : ""}`}
+                  onClick={() => setActiveTab("description")}
+                >
+                  Açıklama
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.tabButton} ${activeTab === "details" ? styles.tabButtonActive : ""}`}
+                  onClick={() => setActiveTab("details")}
+                >
+                  Detaylar
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.tabButton} ${activeTab === "shipping" ? styles.tabButtonActive : ""}`}
+                  onClick={() => setActiveTab("shipping")}
+                >
+                  Kargo & Teslimat
+                </button>
               </div>
 
-              {/* Trust Info Box */}
-              <div className={styles.infoBox}>
-                <div className={styles.infoItem}>
-                  <span className={styles.infoEmoji}>🚀</span>
-                  <span>Aynı gün kargo (14:00&apos;a kadar verilen siparişlerde)</span>
-                </div>
-                <div className={styles.infoItem}>
-                  <span className={styles.infoEmoji}>✅</span>
-                  <span>%100 Orijinal TCG Ürün Garantisi</span>
-                </div>
-                <div className={styles.infoItem}>
-                  <span className={styles.infoEmoji}>🔄</span>
-                  <span>14 Gün Koşulsuz İade Hakkı</span>
-                </div>
-              </div>
+              {/* Tab Contents */}
+              <div className={styles.tabContent}>
+                {activeTab === "description" && <p>{descriptionText}</p>}
 
-              {/* Custom Tabs System */}
-              <div>
-                <div className={styles.tabBar}>
-                  <button
-                    type="button"
-                    className={`${styles.tabButton} ${activeTab === "description" ? styles.tabButtonActive : ""}`}
-                    onClick={() => setActiveTab("description")}
-                  >
-                    Açıklama
-                  </button>
-                  <button
-                    type="button"
-                    className={`${styles.tabButton} ${activeTab === "details" ? styles.tabButtonActive : ""}`}
-                    onClick={() => setActiveTab("details")}
-                  >
-                    Detaylar
-                  </button>
-                  <button
-                    type="button"
-                    className={`${styles.tabButton} ${activeTab === "shipping" ? styles.tabButtonActive : ""}`}
-                    onClick={() => setActiveTab("shipping")}
-                  >
-                    Kargo & Teslimat
-                  </button>
-                </div>
-
-                {/* Tab content panel */}
-                <div className={styles.tabContent}>
-                  {activeTab === "description" && (
-                    <p>{descriptionText}</p>
-                  )}
-
-                  {activeTab === "details" && (
-                    <table className={styles.detailsTable}>
-                      <tbody>
+                {activeTab === "details" && (
+                  <table className={styles.detailsTable}>
+                    <tbody>
+                      <tr>
+                        <td className={styles.detailsLabel}>Marka</td>
+                        <td className={styles.detailsValue}>
+                          {product.brand === "pokemon"
+                            ? "Pokémon"
+                            : product.brand === "one-piece"
+                            ? "One Piece"
+                            : product.brand === "sports"
+                            ? "Spor Kartı"
+                            : product.brand.toUpperCase()}
+                        </td>
+                      </tr>
+                      {product.setName && (
                         <tr>
-                          <td className={styles.detailsLabel}>Marka</td>
+                          <td className={styles.detailsLabel}>Set</td>
+                          <td className={styles.detailsValue}>{product.setName}</td>
+                        </tr>
+                      )}
+                      {product.cardNumber && (
+                        <tr>
+                          <td className={styles.detailsLabel}>Kart No</td>
+                          <td className={styles.detailsValue}>#{product.cardNumber}</td>
+                        </tr>
+                      )}
+                      <tr>
+                        <td className={styles.detailsLabel}>Dil</td>
+                        <td className={styles.detailsValue}>{getLanguageLabel(product.language)}</td>
+                      </tr>
+                      <tr>
+                        <td className={styles.detailsLabel}>Durum</td>
+                        <td className={styles.detailsValue}>{getConditionLabel(product.condition)}</td>
+                      </tr>
+                      {product.rarity && (
+                        <tr>
+                          <td className={styles.detailsLabel}>Nadirlik</td>
+                          <td className={styles.detailsValue}>{product.rarity}</td>
+                        </tr>
+                      )}
+                      {product.isGraded && product.gradeCompany && (
+                        <tr>
+                          <td className={styles.detailsLabel}>Graded</td>
                           <td className={styles.detailsValue}>
-                            {product.brand === "one-piece" ? "One Piece" : product.brand === "sports" ? "Spor Kart" : product.brand.toUpperCase()}
+                            {product.gradeCompany} {product.gradeScore}
                           </td>
                         </tr>
-                        {product.setName && (
-                          <tr>
-                            <td className={styles.detailsLabel}>Set Adı</td>
-                            <td className={styles.detailsValue}>{product.setName}</td>
-                          </tr>
-                        )}
-                        {product.cardNumber && (
-                          <tr>
-                            <td className={styles.detailsLabel}>Kart Numarası</td>
-                            <td className={styles.detailsValue}>#{product.cardNumber}</td>
-                          </tr>
-                        )}
-                        <tr>
-                          <td className={styles.detailsLabel}>Baskı Dili</td>
-                          <td className={styles.detailsValue}>{getLanguageLabel(product.language)}</td>
-                        </tr>
-                        <tr>
-                          <td className={styles.detailsLabel}>Kondisyon</td>
-                          <td className={styles.detailsValue}>
-                            <span className={`${styles.badge} ${getConditionClass(product.condition)}`}>
-                              {getConditionLabel(product.condition)}
-                            </span>
-                          </td>
-                        </tr>
-                        {product.rarity && (
-                          <tr>
-                            <td className={styles.detailsLabel}>Nadirlik</td>
-                            <td className={styles.detailsValue}>{product.rarity}</td>
-                          </tr>
-                        )}
-                        {product.isGraded && product.gradeCompany && (
-                          <tr>
-                            <td className={styles.detailsLabel}>Derecelendirme</td>
-                            <td className={styles.detailsValue}>
-                              {product.gradeCompany} {product.gradeScore}
-                            </td>
-                          </tr>
-                        )}
-                      </tbody>
-                    </table>
-                  )}
+                      )}
+                    </tbody>
+                  </table>
+                )}
 
-                  {activeTab === "shipping" && (
-                    <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                      <div className={styles.shippingInfoRow}>
-                        <span>🚀</span>
-                        <span>Aynı Gün Kargo: Hafta içi saat 14:00&apos;a kadar verilen siparişler aynı gün kargoya teslim edilir.</span>
-                      </div>
-                      <div className={styles.shippingInfoRow}>
-                        <span>📦</span>
-                        <span>Tahmini Teslimat: Kargonuz yola çıktıktan sonra 1-3 iş günü içerisinde adresinize ulaştırılır.</span>
-                      </div>
-                      <div className={styles.shippingInfoRow}>
-                        <span>🔄</span>
-                        <span>İade Koşulu: Hasarsız, kutusu açılmamış sealed ürünler ve sleeve korumalı kartlar için 14 gün iade süresi bulunmaktadır.</span>
-                      </div>
-                      <div className={styles.shippingInfoRow}>
-                        <span>💳</span>
-                        <span>Güvenli Ödeme: Ödemeleriniz 256-bit SSL şifreleme alt yapısıyla korunmaktadır.</span>
-                      </div>
+                {activeTab === "shipping" && (
+                  <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+                    <div className={styles.shippingInfoRow}>
+                      <span>🚀</span>
+                      <span>Aynı Gün Kargo: Hafta içi saat 14:00&apos;a kadar verilen siparişler aynı gün kargoya teslim edilir.</span>
                     </div>
-                  )}
-                </div>
+                    <div className={styles.shippingInfoRow}>
+                      <span>📦</span>
+                      <span>Tahmini Teslimat: Kargonuz yola çıktıktan sonra 1-3 iş günü içerisinde adresinize ulaştırılır.</span>
+                    </div>
+                    <div className={styles.shippingInfoRow}>
+                      <span>🔄</span>
+                      <span>İade Koşulu: Hasarsız, kutusu açılmamış sealed ürünler ve sleeve korumalı kartlar için 14 gün iade süresi bulunmaktadır.</span>
+                    </div>
+                    <div className={styles.shippingInfoRow}>
+                      <span>💳</span>
+                      <span>Güvenli Ödeme: Ödemeleriniz 256-bit SSL şifreleme alt yapısıyla korunmaktadır.</span>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>
         </div>
+      </section>
 
-        {/* RELATED PRODUCTS */}
-        {relatedProducts.length > 0 && (
-          <div className={styles.relatedSection}>
-            <h3 className={styles.relatedTitle}>İlginizi Çekebilecek Diğer Ürünler</h3>
-            <div className={styles.relatedScroll}>
-              {relatedProducts.map((rp) => (
-                <div key={rp.id} className={styles.relatedCardWrapper}>
-                  <ProductCard product={rp} size="small" />
-                </div>
-              ))}
-            </div>
+      {/* Benzer Ürünler Section */}
+      {relatedProducts.length > 0 && (
+        <section className={styles.relatedSection}>
+          <h3 className={styles.relatedTitle}>Benzer Ürünler</h3>
+          <div className={styles.relatedGrid}>
+            {relatedProducts.map((rp) => (
+              <ProductCard key={rp.id} product={rp} size="normal" />
+            ))}
           </div>
-        )}
-      </div>
+        </section>
+      )}
     </div>
   );
 }

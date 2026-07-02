@@ -20,14 +20,14 @@
   width: 96px;
   height: 96px;
   border-radius: 50%;
-  background: var(--accent-green-dim);
-  border: 2px solid var(--accent-green);
+  background: #E8F5E9;
+  border: 2px solid #2E7D32;
   display: flex;
   align-items: center;
   justify-content: center;
   margin: 0 auto;
   font-size: 48px;
-  color: var(--accent-green);
+  color: #2E7D32;
   line-height: 1;
   animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
 }
@@ -36,7 +36,7 @@
   font-size: 28px;
   font-weight: 800;
   margin: 24px 0 8px 0;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .subtitle {
@@ -46,13 +46,12 @@
 
 /* Info Summary Card */
 .infoCard {
-  background: var(--bg-card);
+  background: var(--bg-secondary);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 24px;
   margin: 24px 0;
   text-align: left;
-  box-shadow: var(--shadow-card);
 }
 
 .infoRow {

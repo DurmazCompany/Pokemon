@@ -1,27 +1,34 @@
 .sidebar {
-  width: var(--sidebar-width);
+  width: 250px;
   flex-shrink: 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  position: sticky;
+  top: calc(var(--header-height) + 16px);
   display: flex;
   flex-direction: column;
-  gap: 24px;
 }
 
 @media (max-width: 768px) {
   .sidebar {
+    position: static;
     width: 100%;
   }
 }
 
+/* Header */
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 12px;
+  padding: 16px;
   border-bottom: 1px solid var(--border);
 }
 
 .title {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -29,7 +36,7 @@
 .clearBtn {
   background: none;
   border: none;
-  color: var(--accent-gold);
+  color: var(--accent-orange);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -37,69 +44,231 @@
 }
 
 .clearBtn:hover {
-  color: var(--accent-gold-hover);
+  text-decoration: underline;
 }
 
-.section {
+/* Search bar inside sidebar */
+.searchContainer {
+  padding: 14px;
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
 }
 
-.sectionTitle {
+.searchInput {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px 8px 32px;
+  width: 100%;
   font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
+  outline: none;
   color: var(--text-primary);
-  letter-spacing: 0.5px;
+  transition: border-color 0.15s;
 }
 
-.list {
+.searchInput:focus {
+  border-color: var(--accent-orange);
+}
+
+.searchIcon {
+  position: absolute;
+  left: 24px;
+  color: var(--text-muted);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+}
+
+/* Section & Accordion styles */
+.section {
+  border-bottom: 1px solid var(--border);
+}
+
+.section:last-of-type {
+  border-bottom: none;
+}
+
+.sectionHeader {
+  padding: 14px 16px;
+  width: 100%;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.sectionHeader:hover {
+  color: var(--accent-orange);
+}
+
+.arrowIcon {
+  font-size: 9px;
+  transition: transform 0.2s ease;
+  color: var(--text-muted);
+}
+
+.arrowIconOpen {
+  transform: rotate(180deg);
+}
+
+.sectionContent {
+  padding: 0 16px 14px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  overflow: hidden;
 }
 
-.label {
+.sectionContentHidden {
+  display: none;
+}
+
+/* Sub-categories link rows */
+.subcatLink {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.15s;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+}
+
+.subcatLink:hover {
+  color: var(--accent-orange);
+}
+
+.subcatLinkActive {
+  color: var(--accent-orange);
+  font-weight: 600;
+}
+
+.subcatCount {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* Custom Styled Radio buttons */
+.radioLabel {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px 0;
+  user-select: none;
+}
+
+.radioLabel:hover {
+  color: var(--text-primary);
+}
+
+.customRadio {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  flex-shrink: 0;
+  background: #ffffff;
+}
+
+.customRadioChecked {
+  border-color: var(--accent-orange);
+}
+
+.customRadioInner {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-orange);
+}
+
+/* Custom Checkboxes */
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  font-size: 13px;
   color: var(--text-secondary);
   cursor: pointer;
   user-select: none;
 }
 
-.label:hover {
+.checkboxLabel:hover {
   color: var(--text-primary);
 }
 
-.checkbox {
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  background-color: var(--bg-secondary);
-  cursor: pointer;
+.customCheckbox {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  border: 2px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.15s ease;
+  transition: all 0.15s;
+  flex-shrink: 0;
+  background: #ffffff;
 }
 
-.checkbox:checked {
-  background-color: var(--accent-gold);
-  border-color: var(--accent-gold);
+.customCheckboxChecked {
+  background: var(--accent-orange);
+  border-color: var(--accent-orange);
 }
 
-.checkbox:checked::after {
+.customCheckboxChecked::after {
   content: "✓";
-  color: #000;
-  font-size: 12px;
+  color: #ffffff;
+  font-size: 9px;
   font-weight: 700;
+  line-height: 1;
 }
 
+.checkboxCount {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* More / Less Toggles */
+.moreToggleBtn {
+  background: none;
+  border: none;
+  color: var(--accent-orange);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  padding: 4px 0;
+  transition: opacity 0.15s;
+}
+
+.moreToggleBtn:hover {
+  opacity: 0.8;
+}
+
+/* Price Section */
 .priceInputs {
   display: flex;
   align-items: center;
@@ -113,13 +282,13 @@
   color: var(--text-primary);
   padding: 8px 12px;
   border-radius: var(--radius-sm);
-  font-size: 14px;
+  font-size: 13px;
   outline: none;
   transition: border-color 0.15s ease;
 }
 
 .priceInput:focus {
-  border-color: var(--accent-gold);
+  border-color: var(--accent-orange);
 }
 
 .priceSeparator {
@@ -127,19 +296,40 @@
 }
 
 .applyBtn {
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-  padding: 8px 12px;
+  background: var(--accent-orange);
+  color: #ffffff;
+  padding: 10px 12px;
   border-radius: var(--radius-sm);
   font-size: 13px;
   font-weight: 600;
+  border: none;
   cursor: pointer;
   width: 100%;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s;
+  margin-top: 8px;
 }
 
 .applyBtn:hover {
-  border-color: var(--accent-gold);
-  background-color: rgba(229, 184, 0, 0.05);
+  background: var(--accent-orange-hover);
+}
+
+/* Clear filters bottom wrapper */
+.clearFiltersBtn {
+  padding: 14px 16px;
+  width: 100%;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  color: var(--accent-orange);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background-color 0.15s;
+  border-bottom: none;
+  border-left: none;
+  border-right: none;
+}
+
+.clearFiltersBtn:hover {
+  background-color: var(--accent-orange-light);
 }

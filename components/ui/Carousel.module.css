@@ -7,7 +7,7 @@
 
 .carouselContainer {
   display: flex;
-  gap: 14px;
+  gap: 16px;
   overflow-x: auto;
   padding-bottom: 8px;
   width: 100%;
@@ -21,7 +21,7 @@
 
 .carouselItem {
   flex-shrink: 0;
-  width: 180px;
+  width: 190px;
 }
 
 .carouselBtn {

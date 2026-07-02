@@ -11,30 +11,12 @@ export default function Home() {
   const newArrivals = mockProducts.filter((p) => p.isNewArrival);
   const featuredProducts = mockProducts.filter((p) => p.isFeatured);
 
-  // Category specific hover colors mapping
-  const getCategoryColor = (slug: string) => {
-    switch (slug) {
-      case "pokemon":
-        return "var(--color-pokemon)";
-      case "one-piece":
-        return "var(--color-onepiece)";
-      case "yugioh":
-        return "var(--color-yugioh)";
-      case "magic":
-        return "var(--color-magic)";
-      case "sports":
-        return "var(--color-sports)";
-      default:
-        return "var(--accent-gold)";
-    }
-  };
-
   return (
-    <div style={{ background: "var(--bg-primary)", color: "var(--text-primary)" }}>
-      {/* SECTION 1: Announcement Bar */}
+    <div style={{ background: "var(--bg-secondary)", color: "var(--text-primary)" }}>
+      {/* Announcement Bar */}
       <AnnouncementBar />
 
-      {/* SECTION 2: Hero Banner */}
+      {/* SECTION 1: Hero Banner */}
       <section className={styles.hero}>
         <div className="container">
           <div className={styles.heroGrid}>
@@ -43,19 +25,25 @@ export default function Home() {
               <span className={styles.heroTag}>🃏 TÜRKİYE&apos;NİN TCG MAĞAZASI</span>
               <h1 className={styles.heroTitle}>
                 Koleksiyonunu{"\n"}
-                <span style={{ color: "var(--accent-gold)" }}>Bir Üst Seviyeye</span>{"\n"}
-                Taşı
+                Bir Üst Seviyeye <span style={{ color: "var(--accent-orange)" }}>Taşı</span>
               </h1>
               <p className={styles.heroSubtitle}>
-                Pokémon, One Piece, Yu-Gi-Oh! ve daha fazlası. Her kart orijinal ürün garantisi ile.
+                Pokémon, One Piece, Yu-Gi-Oh! ve daha fazlasında 17.000+ ürün. Türkiye&apos;nin en güvenilir TCG mağazası.
               </p>
               <div className={styles.heroCtas}>
                 <Link href="/kategori/pokemon" className={styles.btnPrimary}>
                   Alışverişe Başla &rarr;
                 </Link>
                 <Link href="#categories" className={styles.btnSecondary}>
-                  Tüm Kategoriler
+                  Kategorileri Gör
                 </Link>
+              </div>
+              
+              {/* Trust chips */}
+              <div className={styles.trustRowCompact}>
+                <span className={styles.trustItemCompact}>✓ Orijinal Ürün</span>
+                <span className={styles.trustItemCompact}>🚀 Hızlı Kargo</span>
+                <span className={styles.trustItemCompact}>🔒 Güvenli Ödeme</span>
               </div>
             </div>
 
@@ -73,12 +61,30 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION 3: Yeni Gelenler Carousel */}
-      <section className={styles.section}>
+      {/* SECTION 2: Kategori Bar */}
+      <section id="categories" className={styles.kategoriBar}>
+        <div className="container">
+          <div className={styles.kategoriScroll}>
+            {mockCategories.map((cat) => (
+              <Link
+                key={cat.id}
+                href={`/kategori/${cat.slug}`}
+                className={styles.kategoriLink}
+              >
+                <span>{cat.icon}</span>
+                <span>{cat.name} ({cat.productCount})</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 3: Yeni Gelenler */}
+      <section className={styles.section} style={{ background: "var(--bg-primary)" }}>
         <div className="container">
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle}>Yeni Gelenler</h2>
-            <Link href="/kategori/pokemon?filter=new" className={styles.viewAllLink}>
+            <Link href="/kategori/pokemon" className={styles.viewAllLink}>
               Tümünü Gör &rarr;
             </Link>
           </div>
@@ -93,31 +99,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION 4: Kategori Grid */}
-      <section id="categories" className={styles.section} style={{ borderTop: "1px solid var(--border)", borderBottom: "1px solid var(--border)" }}>
-        <div className="container">
-          <h2 className={styles.sectionTitle} style={{ marginBottom: "20px" }}>Kategoriler</h2>
-          
-          <div className={styles.categoryGrid}>
-            {mockCategories.map((cat) => (
-              <Link
-                key={cat.id}
-                href={`/kategori/${cat.slug}`}
-                className={styles.categoryCard}
-                style={{
-                  "--cat-hover-color": getCategoryColor(cat.slug),
-                } as React.CSSProperties}
-              >
-                <span className={styles.categoryIcon}>{cat.icon}</span>
-                <h3 className={styles.categoryName}>{cat.name}</h3>
-                <span className={styles.categoryCount}>{cat.productCount} ürün</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* SECTION 5: Öne Çıkanlar Grid */}
+      {/* SECTION 4: Öne Çıkan Ürünler */}
       <section className={styles.section}>
         <div className="container">
           <div className={styles.sectionHeader}>
@@ -135,30 +117,38 @@ export default function Home() {
         </div>
       </section>
 
-      {/* SECTION 6: Güven Rozetleri */}
+      {/* SECTION 5: İkincil Banner */}
+      <section className={styles.bannerSecondary}>
+        <h2 className={styles.bannerTitle}>17.000+ Ürün Sizi Bekliyor</h2>
+        <p className={styles.bannerSubtitle}>Türkiye&apos;nin en geniş TCG koleksiyonu</p>
+        <Link href="/kategori/pokemon" className={styles.bannerBtn}>
+          Tüm Ürünleri İncele &rarr;
+        </Link>
+      </section>
+
+      {/* SECTION 6: Güven Bölümü */}
       <section className={styles.trustSection}>
         <div className="container">
           <div className={styles.trustGrid}>
-            <div className={styles.trustBadge}>
-              <div className={styles.trustIconWrapper}>✅</div>
-              <div className={styles.trustContent}>
-                <h4 className={styles.trustTitle}>Orijinal Ürün Garantisi</h4>
-                <p className={styles.trustDesc}>Tüm ürünlerimiz %100 orijinaldir.</p>
-              </div>
+            <div className={styles.trustCard}>
+              <span className={styles.trustIcon}>✅</span>
+              <h4 className={styles.trustTitle}>Orijinal Ürün</h4>
+              <p className={styles.trustDesc}>Tüm ürünler %100 orijinaldir</p>
             </div>
-            <div className={styles.trustBadge}>
-              <div className={styles.trustIconWrapper}>🚀</div>
-              <div className={styles.trustContent}>
-                <h4 className={styles.trustTitle}>Hızlı Kargo</h4>
-                <p className={styles.trustDesc}>14:00&apos;a kadar siparişler aynı gün.</p>
-              </div>
+            <div className={styles.trustCard}>
+              <span className={styles.trustIcon}>🚀</span>
+              <h4 className={styles.trustTitle}>Hızlı Kargo</h4>
+              <p className={styles.trustDesc}>Hafta içi 14:00&apos;a kadar aynı gün</p>
             </div>
-            <div className={styles.trustBadge}>
-              <div className={styles.trustIconWrapper}>🔒</div>
-              <div className={styles.trustContent}>
-                <h4 className={styles.trustTitle}>Güvenli Alışveriş</h4>
-                <p className={styles.trustDesc}>256-bit SSL ile korunan ödeme.</p>
-              </div>
+            <div className={styles.trustCard}>
+              <span className={styles.trustIcon}>🔒</span>
+              <h4 className={styles.trustTitle}>Güvenli Ödeme</h4>
+              <p className={styles.trustDesc}>256-bit SSL ile korunmaktadır</p>
+            </div>
+            <div className={styles.trustCard}>
+              <span className={styles.trustIcon}>🔄</span>
+              <h4 className={styles.trustTitle}>Kolay İade</h4>
+              <p className={styles.trustDesc}>14 gün içinde ücretsiz iade</p>
             </div>
           </div>
         </div>

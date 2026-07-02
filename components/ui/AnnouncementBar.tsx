@@ -22,7 +22,7 @@ export default function AnnouncementBar() {
 
   return (
     <div className={styles.bar}>
-      <span>🚀 500₺ üzeri siparişlerde ÜCRETSİZ KARGO! Türkiye&apos;nin TCG Mağazası &mdash; Orijinal ürün garantisi</span>
+      <span>🚀 500₺ ve üzeri siparişlerde ÜCRETSİZ KARGO | Türkiye&apos;nin en güvenilir TCG mağazası</span>
       <button
         type="button"
         className={styles.closeBtn}

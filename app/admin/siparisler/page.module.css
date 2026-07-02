@@ -180,28 +180,34 @@
 
 /* Dropdown color modifications */
 .select_pending {
-  color: #f39c12;
-  border-color: rgba(243, 156, 18, 0.3);
+  color: #856404;
+  border-color: #FFF3CD;
+  background: #FFF3CD;
 }
 .select_paid {
-  color: var(--accent-blue);
-  border-color: rgba(52, 152, 219, 0.3);
+  color: #004085;
+  border-color: #CCE5FF;
+  background: #CCE5FF;
 }
 .select_processing {
-  color: #e67e22;
-  border-color: rgba(230, 126, 34, 0.3);
+  color: #7A3A00;
+  border-color: #FFE5CC;
+  background: #FFE5CC;
 }
 .select_shipped {
-  color: #9b59b6;
-  border-color: rgba(155, 89, 182, 0.3);
+  color: #4A007A;
+  border-color: #E5CCF5;
+  background: #E5CCF5;
 }
 .select_delivered {
-  color: var(--accent-green);
-  border-color: rgba(46, 204, 113, 0.3);
+  color: #155724;
+  border-color: #D4EDDA;
+  background: #D4EDDA;
 }
 .select_cancelled {
-  color: var(--accent-red);
-  border-color: rgba(231, 76, 60, 0.3);
+  color: #721C24;
+  border-color: #F8D7DA;
+  background: #F8D7DA;
 }
 
 .btnDetail {
@@ -339,19 +345,19 @@
 }
 
 .modalBtn {
-  background: var(--accent-gold);
-  color: #000000;
+  background: var(--accent-orange);
+  color: #ffffff;
   border: none;
   border-radius: var(--radius-btn);
   padding: 8px 16px;
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: opacity 0.15s ease;
+  transition: background-color 0.15s ease;
 }
 
 .modalBtn:hover {
-  opacity: 0.9;
+  background-color: var(--accent-orange-hover);
 }
 
 .emptyState {

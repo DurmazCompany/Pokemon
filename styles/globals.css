@@ -15,57 +15,82 @@ ul { list-style: none; }
 
 :root {
   /* Backgrounds */
-  --bg-primary: #111113;
-  --bg-secondary: #19191D;
-  --bg-card: #1E1E23;
-  --bg-card-hover: #25252B;
-  --bg-tertiary: #2C2C33;
-  --bg-input: #16161A;
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F5F5F5;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FAFAFA;
+  --bg-sidebar: #FFFFFF;
+  --bg-input: #FFFFFF;
+  --bg-tertiary: #EDEDED;
 
-  /* Accent */
-  --accent-gold: #E8C547;
-  --accent-gold-dim: rgba(232,197,71,0.15);
+  /* Brand */
+  --accent-orange: #E8470A;       /* SEPETE EKLE butonu */
+  --accent-orange-hover: #D03D08;
+  --accent-orange-light: #FFF0EB;
+  --accent-dark: #1A1A1A;         /* başlıklar */
+
+  /* Gold mapping to keep consistency with existing gold references */
+  --accent-gold: #E8470A;
+  --accent-gold-hover: #D03D08;
+  --accent-gold-dim: #FFF0EB;
+
+  /* Status Colors */
   --accent-green: #2ECC71;
-  --accent-green-dim: rgba(46,204,113,0.12);
+  --accent-green-dim: rgba(46, 204, 113, 0.12);
   --accent-red: #E74C3C;
-  --accent-red-dim: rgba(231,76,60,0.12);
+  --accent-red-dim: rgba(231, 76, 60, 0.12);
   --accent-blue: #3498DB;
 
   /* Text */
-  --text-primary: #F0F0F2;
-  --text-secondary: #8E8E99;
-  --text-muted: #5A5A66;
-  --text-link: #E8C547;
+  --text-primary: #1A1A1A;
+  --text-secondary: #555555;
+  --text-muted: #999999;
+  --text-price: #1A1A1A;
+  --text-link: #E8470A;
 
   /* Borders */
-  --border: #2E2E35;
-  --border-light: #3A3A44;
-  --border-focus: rgba(232,197,71,0.4);
+  --border: #E8E8E8;
+  --border-hover: #CCCCCC;
+  --border-focus: #E8470A;
+  --border-light: #E8E8E8;
 
-  /* Brand colors */
+  /* Category brand colors */
   --color-pokemon: #FFCB05;
   --color-onepiece: #CC0000;
   --color-yugioh: #6B3FA0;
   --color-magic: #A07828;
   --color-sports: #1E88E5;
 
-  /* Spacing */
-  --radius-xs: 3px;
-  --radius-sm: 5px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-btn: 5px;
+  /* Status badge colors */
+  --status-nm-bg: #E8F5E9;
+  --status-nm-text: #2E7D32;
+  --status-lp-bg: #FFF8E1;
+  --status-lp-text: #F57F17;
+  --status-mp-bg: #FFF3E0;
+  --status-mp-text: #E65100;
+  --status-hp-bg: #FFEBEE;
+  --status-hp-text: #C62828;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
-  --shadow-card: 0 4px 16px rgba(0,0,0,0.5);
-  --shadow-dropdown: 0 8px 32px rgba(0,0,0,0.6);
+  /* Spacing / Shape */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-btn: 6px;
+  --radius-card: 8px;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
+  --shadow-card: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-card-hover: 0 6px 20px rgba(0,0,0,0.12);
+  --shadow-dropdown: 0 8px 24px rgba(0,0,0,0.12);
+  --shadow-header: 0 2px 8px rgba(0,0,0,0.06);
 
   /* Layout */
-  --header-height: 60px;
-  --sidebar-width: 240px;
-  --max-width: 1320px;
-  --content-padding: 24px;
+  --header-height: 70px;
+  --sidebar-width: 250px;
+  --max-width: 1380px;
+  --content-padding: 32px;
 }
 
 /* Utility */

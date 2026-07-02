@@ -1,8 +1,8 @@
 .bar {
-  background: var(--accent-gold);
-  color: #000000;
+  background: var(--accent-dark);
+  color: #ffffff;
   text-align: center;
-  padding: 8px 24px;
+  padding: 9px 24px;
   position: relative;
   font-size: 13px;
   font-weight: 500;
@@ -19,7 +19,7 @@
   transform: translateY(-50%);
   background: none;
   border: none;
-  color: rgba(0, 0, 0, 0.5);
+  color: rgba(255, 255, 255, 0.7);
   font-size: 18px;
   font-weight: 700;
   cursor: pointer;
@@ -32,5 +32,5 @@
 }
 
 .closeBtn:hover {
-  color: #000000;
+  color: #ffffff;
 }

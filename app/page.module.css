@@ -1,60 +1,27 @@
 .hero {
-  min-height: 420px;
-  background: linear-gradient(135deg, #0A0A0C 0%, #111120 40%, #150F20 100%);
+  min-height: 460px;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
   position: relative;
   overflow: hidden;
-  padding: 64px 0;
+  padding: 48px 0;
   display: flex;
   align-items: center;
   width: 100%;
 }
 
-/* Background glow decorations */
-.hero::before {
-  content: "";
-  position: absolute;
-  top: -10%;
-  left: 20%;
-  width: 250px;
-  height: 250px;
-  border-radius: 50%;
-  background: var(--color-pokemon);
-  filter: blur(80px);
-  opacity: 0.15;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  bottom: -10%;
-  right: 20%;
-  width: 250px;
-  height: 250px;
-  border-radius: 50%;
-  background: var(--accent-gold);
-  filter: blur(80px);
-  opacity: 0.15;
-  pointer-events: none;
-  z-index: 1;
-}
-
 .heroGrid {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: 1fr 1fr;
   gap: 48px;
   align-items: center;
   width: 100%;
-  position: relative;
-  z-index: 2;
 }
 
-@media (max-width: 968px) {
+@media (max-width: 900px) {
   .heroGrid {
     grid-template-columns: 1fr;
-    gap: 48px;
-    text-align: center;
+    gap: 32px;
   }
 }
 
@@ -64,29 +31,22 @@
   align-items: flex-start;
 }
 
-@media (max-width: 968px) {
-  .heroLeft {
-    align-items: center;
-  }
-}
-
 .heroTag {
-  background: var(--accent-gold-dim);
-  color: var(--accent-gold);
-  border: 1px solid rgba(232, 197, 71, 0.3);
-  padding: 5px 12px;
+  background: var(--accent-orange-light);
+  color: var(--accent-orange);
+  border: 1px solid rgba(232, 71, 10, 0.2);
   border-radius: 20px;
+  padding: 5px 14px;
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.5px;
-  display: inline-block;
 }
 
 .heroTitle {
-  font-size: 48px;
+  font-size: 44px;
   font-weight: 800;
-  line-height: 1.1;
-  color: var(--text-primary);
+  line-height: 1.15;
+  color: var(--accent-dark);
   margin: 16px 0;
   white-space: pre-line;
 }
@@ -100,8 +60,8 @@
 .heroSubtitle {
   font-size: 15px;
   color: var(--text-secondary);
-  line-height: 1.5;
-  max-width: 420px;
+  line-height: 1.6;
+  max-width: 440px;
 }
 
 .heroCtas {
@@ -118,15 +78,15 @@
 }
 
 .btnPrimary {
-  background: var(--accent-gold);
-  color: #000000;
+  background: var(--accent-orange);
+  color: #ffffff;
   font-weight: 700;
   font-size: 14px;
-  padding: 12px 24px;
+  padding: 13px 28px;
   border-radius: var(--radius-btn);
   border: none;
   text-decoration: none;
-  transition: opacity 0.15s ease;
+  transition: background-color 0.15s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -134,16 +94,16 @@
 }
 
 .btnPrimary:hover {
-  opacity: 0.9;
+  background-color: var(--accent-orange-hover);
 }
 
 .btnSecondary {
   background: transparent;
   color: var(--text-primary);
   font-weight: 500;
-  padding: 12px 24px;
+  padding: 13px 24px;
   border-radius: var(--radius-btn);
-  border: 1px solid var(--border-light);
+  border: 1.5px solid var(--border-hover);
   text-decoration: none;
   transition: border-color 0.15s ease, color 0.15s ease;
   display: inline-flex;
@@ -153,13 +113,25 @@
 }
 
 .btnSecondary:hover {
-  border-color: var(--border-focus);
-  color: var(--accent-gold);
+  border-color: var(--accent-orange);
+  color: var(--accent-orange);
 }
 
-/* Hero Right: featured cards grid (3 columns flat) */
+.trustRowCompact {
+  display: flex;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.trustItemCompact {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
 .heroRight {
   width: 100%;
+  padding-right: 0;
 }
 
 .heroCardsGrid {
@@ -178,10 +150,49 @@
   }
 }
 
-/* Sections layouts */
-.section {
-  padding: 48px 0;
+/* Category Scroll Bar */
+.kategoriBar {
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+  border-top: 1px solid var(--border);
+  padding: 0;
   width: 100%;
+}
+
+.kategoriScroll {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  width: 100%;
+}
+
+.kategoriScroll::-webkit-scrollbar {
+  display: none;
+}
+
+.kategoriLink {
+  padding: 16px 20px;
+  border-bottom: 2px solid transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.kategoriLink:hover {
+  color: var(--accent-orange);
+  border-bottom-color: var(--accent-orange);
+}
+
+/* Section Templates */
+.section {
+  padding: 40px 0;
 }
 
 .sectionHeader {
@@ -195,81 +206,25 @@
   font-size: 20px;
   font-weight: 700;
   color: var(--text-primary);
-  margin: 0;
 }
 
 .viewAllLink {
-  color: var(--accent-gold);
+  color: var(--accent-orange);
   font-size: 13px;
   font-weight: 600;
   text-decoration: none;
-  transition: opacity 0.15s ease;
 }
 
 .viewAllLink:hover {
-  opacity: 0.85;
+  text-decoration: underline;
 }
 
-/* Category Grid */
-.categoryGrid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
-}
-
-@media (max-width: 900px) {
-  .categoryGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 600px) {
-  .categoryGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.categoryCard {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 20px 16px;
-  text-align: center;
-  text-decoration: none;
-  transition: border-color 0.15s ease, background 0.15s ease;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.categoryCard:hover {
-  border-color: var(--cat-hover-color, var(--accent-gold));
-  background: var(--bg-card-hover);
-}
-
-.categoryIcon {
-  font-size: 36px;
-  margin-bottom: 10px;
-  display: block;
-}
-
-.categoryName {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.categoryCount {
-  font-size: 12px;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
-
-/* Featured normal size grid */
+/* Grid layout for featured */
 .featuredGrid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  gap: 16px;
+  width: 100%;
 }
 
 @media (max-width: 1024px) {
@@ -284,69 +239,91 @@
   }
 }
 
-@media (max-width: 480px) {
-  .featuredGrid {
-    grid-template-columns: 1fr;
-  }
+/* Secondary Banner */
+.bannerSecondary {
+  background: var(--accent-dark);
+  padding: 40px 0;
+  color: #ffffff;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
 }
 
-/* Trust Badges section styling */
+.bannerTitle {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.bannerSubtitle {
+  color: #999999;
+  font-size: 15px;
+}
+
+.bannerBtn {
+  background: var(--accent-orange);
+  color: #ffffff;
+  padding: 12px 28px;
+  border-radius: var(--radius-btn);
+  font-size: 14px;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s ease;
+  display: inline-block;
+  margin-top: 8px;
+}
+
+.bannerBtn:hover {
+  background-color: var(--accent-orange-hover);
+}
+
+/* Trust Badges section */
 .trustSection {
-  background: var(--bg-secondary);
+  background: var(--bg-primary);
   border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-  padding: 32px 0;
-  width: 100%;
+  padding: 40px 0;
 }
 
 .trustGrid {
-  display: flex;
-  justify-content: center;
-  gap: 64px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
   width: 100%;
 }
 
 @media (max-width: 768px) {
   .trustGrid {
-    flex-direction: column;
-    gap: 24px;
-    align-items: center;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-.trustBadge {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  max-width: 320px;
+@media (max-width: 480px) {
+  .trustGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
-.trustIconWrapper {
-  width: 40px;
-  height: 40px;
-  background: var(--bg-tertiary);
-  border-radius: 50%;
-  font-size: 20px;
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.trustCard {
+  text-align: center;
 }
 
-.trustContent {
-  display: flex;
-  flex-direction: column;
+.trustIcon {
+  font-size: 28px;
+  margin-bottom: 12px;
+  display: block;
 }
 
 .trustTitle {
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
+  margin-bottom: 4px;
   color: var(--text-primary);
 }
 
 .trustDesc {
   font-size: 12px;
   color: var(--text-muted);
-  margin-top: 2px;
-  line-height: 1.3;
 }

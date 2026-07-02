@@ -107,7 +107,7 @@ export default function AddProductPage() {
     };
 
     addProduct(newProductData);
-    router.push("/admin/urunler");
+    router.push("/admin");
   };
 
   // Mock product object for preview display
@@ -399,7 +399,7 @@ export default function AddProductPage() {
 
             {/* Action buttons footer */}
             <div className={styles.actionsRow}>
-              <Link href="/admin/urunler" className={styles.btnSecondary} style={{ flex: 1 }}>
+              <Link href="/admin" className={styles.btnSecondary} style={{ flex: 1 }}>
                 İptal Et
               </Link>
               <button type="submit" className={styles.btnPrimary} style={{ flex: 2 }}>

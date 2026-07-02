@@ -1,8 +1,78 @@
 .adminPage {
-  background: var(--bg-primary);
-  color: var(--text-primary);
+  background: #111113;
+  color: #F0F0F2;
   min-height: 100vh;
-  padding: 40px 0;
+  display: flex;
+}
+
+.sidebar {
+  width: 240px;
+  background: #1A1A1A;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid #2A2A2A;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  padding: 24px 0;
+}
+
+.logoSection {
+  padding: 0 24px 24px 24px;
+  border-bottom: 1px solid #2A2A2A;
+  margin-bottom: 24px;
+}
+
+.logoText {
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.logoAdmin {
+  color: var(--accent-orange);
+  font-size: 13px;
+  font-weight: 600;
+  display: block;
+  margin-top: 2px;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navLink {
+  background: transparent;
+  border: none;
+  color: #999999;
+  text-align: left;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  width: 100%;
+}
+
+.navLink:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.navLinkActive {
+  background: rgba(232, 71, 10, 0.15) !important;
+  color: var(--accent-orange) !important;
+  border-left: 3px solid var(--accent-orange);
+}
+
+.mainArea {
+  flex-grow: 1;
+  padding: 40px var(--content-padding);
+  background: #111113;
+  overflow-y: auto;
 }
 
 .header {
@@ -17,7 +87,7 @@
 .title {
   font-size: 28px;
   font-weight: 800;
-  color: var(--text-primary);
+  color: #ffffff;
   letter-spacing: -0.5px;
 }
 
@@ -271,33 +341,33 @@
 }
 
 .status_pending {
-  background: var(--accent-gold-dim);
-  color: var(--accent-gold);
+  background: #FFF3CD;
+  color: #856404;
 }
 
 .status_processing {
-  background: rgba(243, 156, 18, 0.15);
-  color: #f39c12;
+  background: #FFE5CC;
+  color: #7A3A00;
 }
 
 .status_paid {
-  background: var(--accent-green-dim);
-  color: var(--accent-green);
+  background: #CCE5FF;
+  color: #004085;
 }
 
 .status_shipped {
-  background: rgba(52, 152, 219, 0.12);
-  color: var(--accent-blue);
+  background: #E5CCF5;
+  color: #4A007A;
 }
 
 .status_delivered {
-  background: var(--accent-green-dim);
-  color: var(--accent-green);
+  background: #D4EDDA;
+  color: #155724;
 }
 
 .status_cancelled {
-  background: var(--accent-red-dim);
-  color: var(--accent-red);
+  background: #F8D7DA;
+  color: #721C24;
 }
 
 .statusSelect {
@@ -424,8 +494,8 @@
 .switch {
   position: relative;
   display: inline-block;
-  width: 44px;
-  height: 24px;
+  width: 40px;
+  height: 22px;
 }
 
 .switch input {
@@ -441,32 +511,30 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: var(--bg-tertiary);
+  background-color: #555555;
   transition: .2s;
-  border-radius: 24px;
-  border: 1px solid var(--border);
+  border-radius: 11px;
 }
 
 .slider:before {
   position: absolute;
   content: "";
-  height: 16px;
-  width: 16px;
-  left: 3px;
-  bottom: 3px;
-  background-color: var(--text-secondary);
+  height: 18px;
+  width: 18px;
+  left: 2px;
+  bottom: 2px;
+  background-color: #ffffff;
   transition: .2s;
   border-radius: 50%;
 }
 
 .switch input:checked + .slider {
-  background-color: var(--accent-green-dim);
-  border-color: var(--accent-green);
+  background-color: #2ECC71;
 }
 
 .switch input:checked + .slider:before {
-  transform: translateX(20px);
-  background-color: var(--accent-green);
+  transform: translateX(18px);
+  background-color: #ffffff;
 }
 
 /* Empty search result states */

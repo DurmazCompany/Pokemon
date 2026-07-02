@@ -1,6 +1,6 @@
 .page {
   padding: 40px 0 64px 0;
-  background: var(--bg-primary);
+  background: var(--bg-secondary);
   color: var(--text-primary);
 }
 
@@ -39,13 +39,13 @@
 }
 
 .circleActive {
-  background: var(--accent-gold);
-  color: #000000;
+  background: var(--accent-orange);
+  color: #ffffff;
 }
 
 .circleCompleted {
-  background: var(--accent-green);
-  color: #000000;
+  background: #2E7D32;
+  color: #ffffff;
 }
 
 .circlePending {
@@ -173,8 +173,8 @@
 }
 
 .optionSelected {
-  border-color: var(--accent-gold);
-  background: var(--accent-gold-dim);
+  border-color: var(--accent-orange);
+  background: var(--accent-orange-light);
 }
 
 .optionLeft {
@@ -197,14 +197,14 @@
 }
 
 .radioInput:checked {
-  border-color: var(--accent-gold);
+  border-color: var(--accent-orange);
 }
 
 .radioInput:checked::before {
   content: "";
   width: 8px;
   height: 8px;
-  background: var(--accent-gold);
+  background: var(--accent-orange);
   border-radius: 50%;
 }
 
@@ -238,12 +238,12 @@
 }
 
 .demoAlert {
-  background: rgba(52, 152, 219, 0.1);
-  border: 1px solid var(--accent-blue);
+  background: #FFF0EB;
+  border: 1px solid rgba(232, 71, 10, 0.3);
   border-radius: var(--radius-sm);
   padding: 10px 14px;
   font-size: 12px;
-  color: var(--accent-blue);
+  color: var(--accent-orange);
   line-height: 1.4;
   margin-top: 4px;
 }

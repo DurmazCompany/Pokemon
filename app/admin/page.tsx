@@ -145,42 +145,49 @@ export default function AdminPage() {
 
   return (
     <div className={styles.adminPage}>
-      <div className="container">
-        {/* Header */}
-        <div className={styles.header}>
-          <div>
-            <h1 className={styles.title}>
-              Yönetim <span className={styles.titleAccent}>Paneli</span>
-            </h1>
-            <p style={{ color: "var(--text-secondary)", fontSize: "14px", marginTop: "4px" }}>
-              Mağaza satışlarını, siparişleri ve ürün stok durumlarını buradan yönetebilirsiniz.
-            </p>
-          </div>
+      {/* Sidebar navigation */}
+      <aside className={styles.sidebar}>
+        <div className={styles.logoSection}>
+          <span className={styles.logoText}>TCG STORE</span>
+          <span className={styles.logoAdmin}>Admin Paneli</span>
         </div>
-
-        {/* Tab Navigation Menu */}
-        <div className={styles.tabs}>
+        <div className={styles.nav}>
           <button
             type="button"
-            className={`${styles.tabBtn} ${activeTab === "overview" ? styles.activeTab : ""}`}
+            className={`${styles.navLink} ${activeTab === "overview" ? styles.navLinkActive : ""}`}
             onClick={() => setActiveTab("overview")}
           >
             📊 Genel Özet
           </button>
           <button
             type="button"
-            className={`${styles.tabBtn} ${activeTab === "orders" ? styles.activeTab : ""}`}
+            className={`${styles.navLink} ${activeTab === "orders" ? styles.navLinkActive : ""}`}
             onClick={() => setActiveTab("orders")}
           >
             📦 Siparişler ({orders.length})
           </button>
           <button
             type="button"
-            className={`${styles.tabBtn} ${activeTab === "products" ? styles.activeTab : ""}`}
+            className={`${styles.navLink} ${activeTab === "products" ? styles.navLinkActive : ""}`}
             onClick={() => setActiveTab("products")}
           >
             🃏 Ürünler ({products.length})
           </button>
+        </div>
+      </aside>
+
+      {/* Main Area */}
+      <main className={styles.mainArea}>
+        {/* Header */}
+        <div className={styles.header}>
+          <div>
+            <h1 className={styles.title}>
+              Yönetim Paneli
+            </h1>
+            <p style={{ color: "var(--text-secondary)", fontSize: "14px", marginTop: "4px" }}>
+              Mağaza satışlarını, siparişleri ve ürün stok durumlarını buradan yönetebilirsiniz.
+            </p>
+          </div>
         </div>
 
         {/* TAB 1: OVERVIEW */}
@@ -568,7 +575,7 @@ export default function AdminPage() {
             )}
           </div>
         )}
-      </div>
+      </main>
     </div>
   );
 }
